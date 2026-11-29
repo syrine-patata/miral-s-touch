@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>لمسة ميرال | خياطة منزلية في الجزائر</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f6f1;
+      --white: #fffefa;
+      --ink: #26352d;
+      --muted: #788078;
+      --line: #e7e5dc;
+      --green: #355847;
+      --green-dark: #294536;
+      --sage: #e8eee7;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.7 Tahoma, Arial, sans-serif;
+    }
+
+    button { font: inherit; }
+    .top-note {
+      padding: 9px 16px;
+      background: var(--green);
+      color: white;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: normal;
+    }
+    header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1280px;
+      padding: 0 42px;
+      margin: auto;
+    }
+    .brand {
+      color: var(--ink);
+      font: 28px/1 var(--serif);
+      font-family: Tahoma, Arial, sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .brand span { color: #a5775b; }
+    .header-note { color: var(--muted); font-size: 13px; }
+    .bag {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 8px 14px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .bag-count {
+      display: grid;
+      width: 21px;
+      height: 21px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-size: 11px;
+    }
+
+    main { padding: 22px 24px 70px; }
+    .intro { max-width: 820px; margin: 0 auto 30px; text-align: center; }
+    .eyebrow {
+      color: #a5775b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: normal;
+    }
+    h1 {
+      margin: 7px 0 8px;
+      font: 46px/1.1 var(--serif);
+      font-weight: 400;
+    }
+    .intro p { margin: 0; color: var(--muted); font-size: 15px; }
+    .shop {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 30px;
+      max-width: 1160px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .builder, .summary {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+    }
+    .builder { padding: 27px 30px 30px; }
+    .step + .step { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 23px; }
+    .step-heading { display: flex; align-items: baseline; gap: 11px; margin-bottom: 14px; }
+    .step-num {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h2 { margin: 0; font: 21px/1.2 var(--serif); font-weight: 400; }
+    .step-hint { margin-inline-start: auto; color: var(--muted); font-size: 12px; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .product-option {
+      position: relative;
+      min-height: 99px;
+      padding: 15px 12px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      text-align: start;
+      cursor: pointer;
+      transition: border-color .16s, background .16s, transform .16s;
+    }
+    .product-option:hover { transform: translateY(-1px); border-color: #a9b8a9; }
+    .product-option[aria-pressed="true"] { border: 1.5px solid var(--green); background: #f3f6f1; }
+    .product-icon { display: block; margin-bottom: 7px; color: #a5775b; font-size: 17px; }
+    .product-name { display: block; font-size: 13px; font-weight: 650; }
+    .product-price { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+    .sizes { display: flex; flex-wrap: wrap; gap: 10px; }
+    .size-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 145px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .size-option:has(input:checked) { border-color: var(--green); background: #f3f6f1; }
+    .size-option input { accent-color: var(--green); }
+    .size-label { color: var(--ink); font-size: 13px; font-weight: 600; }
+    .size-detail { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+
+    .fabrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .fabric-option {
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      text-align: start;
+      cursor: pointer;
+    }
+    .fabric-option[aria-pressed="true"] { border: 1.5px solid var(--green); box-shadow: 0 0 0 2px var(--sage); }
+    .fabric-swatch { display: block; height: 48px; }
+    .fabric-content { display: block; padding: 9px 9px 10px; }
+    .fabric-name { display: block; min-height: 33px; font-size: 11px; font-weight: 650; line-height: 1.35; }
+    .fabric-price { color: var(--muted); font-size: 11px; }
+    .fabric-cotton { background: repeating-linear-gradient(45deg, #e8dfd1 0 3px, #eee8dd 3px 6px); }
+    .fabric-linen { background: repeating-linear-gradient(0deg, #d5c6ad 0 1px, #e3d8c6 1px 4px); }
+    .fabric-organic { background: repeating-linear-gradient(90deg, #d4dfd1 0 2px, #e0e8dc 2px 5px); }
+    .fabric-sateen { background: linear-gradient(135deg, #d7dce0, #f3f3ef 48%, #cbd2d7); }
+    .colors { display: flex; flex-wrap: wrap; gap: 13px; }
+    .color-option {
+      display: grid;
+      width: 66px;
+      justify-items: center;
+      gap: 6px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .color-dot {
+      display: block;
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px #d9d8d0;
+    }
+    .color-option[aria-pressed="true"] .color-dot { box-shadow: 0 0 0 2px var(--green); }
+    .color-name { font-size: 10px; }
+    .color-price { margin-top: -6px; color: var(--muted); font-size: 9px; }
+    .snow { background: #f4f1e9; }
+    .oat { background: #cbb99c; }
+    .sage { background: #87977f; }
+    .clay { background: #b86f58; }
+    .midnight { background: #3c4855; }
+    .selected-color { color: var(--muted); font-size: 12px; }
+    .design-upload {
+      padding: 16px;
+      border: 1px dashed #c9cfc5;
+      border-radius: 8px;
+      background: #fcfcf8;
+    }
+    .design-upload p { margin: 0; color: var(--muted); font-size: 12px; }
+    .design-upload .design-title { margin-bottom: 4px; color: var(--ink); font-size: 13px; font-weight: 650; }
+    .design-upload-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .design-file-button {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: white;
+      color: var(--green);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .design-upload-input:focus-visible + .design-file-button { outline: 2px solid var(--green); outline-offset: 2px; }
+    .design-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .design-preview[hidden] { display: none; }
+    .design-preview img {
+      width: 84px;
+      height: 84px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .design-preview p { min-width: 0; overflow-wrap: anywhere; }
+    .design-preview button {
+      margin-inline-start: auto;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .design-error { margin-top: 8px !important; color: #a33b32 !important; }
+
+    .summary { position: sticky; top: 20px; padding: 23px; }
+    .summary h2 { font-size: 23px; }
+    .summary-sub { margin: 3px 0 19px; color: var(--muted); font-size: 12px; }
+    .summary-line { display: flex; justify-content: space-between; gap: 12px; margin: 11px 0; color: #626a63; font-size: 13px; }
+    .summary-line span:last-child { white-space: nowrap; color: var(--ink); }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 16px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      font-weight: 650;
+    }
+    .total strong { font: 28px/1 var(--serif); font-weight: 400; }
+    .add-button {
+      width: 100%;
+      padding: 13px 15px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--green);
+      color: white;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .16s;
+    }
+    .add-button:hover { background: var(--green-dark); }
+    .delivery { display: flex; gap: 8px; margin: 14px 0 0; color: var(--muted); font-size: 11px; }
+    .price-guide { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 15px; }
+    .price-guide summary { padding: 0; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 650; cursor: pointer; }
+    .price-guide p { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .matrix-wrap { max-width: 1160px; margin: 22px auto 0; }
+    .matrix-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 10px; }
+    .matrix-heading h2 { font-size: 22px; }
+    .matrix-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap; font-size: 12px; }
+    th, td { padding: 11px 15px; border-bottom: 1px solid var(--line); }
+    th { background: #f5f4ee; color: #5b655d; font-size: 11px; font-weight: 650; }
+    th:first-child, td:first-child { text-align: start; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--ink); font-weight: 600; }
+    .matrix-note { margin: 8px 0 0; color: var(--muted); font-size: 10px; }
+    button.bag { background: transparent; cursor: pointer; }
+    .cart { max-width: 1160px; margin: 22px auto 0; padding: 23px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .cart-item button { border: 1px solid var(--line); border-radius: 5px; background: white; cursor: pointer; padding: 5px 10px; }
+    .customer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .customer input { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+    .order-text { width: 100%; min-height: 150px; margin-top: 10px; font: inherit; }
+    @media (max-width: 650px) { .customer { grid-template-columns: 1fr; } }
+    .instagram-link { display: block; margin-top: 10px; text-align: center; text-decoration: none; }
+    .instagram-link[hidden] { display: none; }
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 3;
+      padding: 13px 18px;
+      border-radius: 8px;
+      background: var(--green-dark);
+      color: white;
+      box-shadow: 0 8px 24px #26352d33;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    footer { padding: 0 24px 28px; color: var(--muted); text-align: center; font-size: 11px; }
+
+    @media (max-width: 850px) {
+      .shop { grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; }
+      .builder { padding: 22px 20px; }
+      .fabrics { grid-template-columns: repeat(2, 1fr); }
+      .fabric-swatch { height: 38px; }
+      .summary { padding: 19px; }
+    }
+    @media (max-width: 650px) {
+      header { height: 65px; padding: 0 18px; }
+      .brand { font-size: 25px; }
+      .header-note { display: none; }
+      main { padding: 24px 14px 45px; }
+      .intro { margin-bottom: 22px; }
+      h1 { font-size: 37px; }
+      .intro p { font-size: 13px; }
+      .shop { grid-template-columns: 1fr; }
+      .summary { position: static; }
+      .builder { padding: 20px 16px; }
+      .products { gap: 7px; }
+      .product-option { min-height: 94px; padding: 11px 8px; }
+      .product-name { font-size: 11px; }
+      .product-price { font-size: 10px; }
+      .step-heading { flex-wrap: wrap; }
+      .step-hint { margin-inline-start: 36px; width: 100%; margin-top: -8px; }
+      .matrix-heading { display: block; }
+      .matrix-heading p { margin-top: 4px; }
+      .toast { right: 14px; bottom: 14px; left: 14px; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">خياطة حسب الطلب · التوصيل إلى جميع الولايات بـ 500 دج</div>
+  <header>
+    <a class="brand" href="#" aria-label="لمسة ميرال - الصفحة الرئيسية">لمسة <span>ميرال</span></a>
+    <div class="header-note">مفروشات منزلية تُخاط بعناية لتناسب ذوقك</div>
+    <button class="bag" type="button" id="bag" aria-label="سلة التسوق">
+      السلة <span class="bag-count" id="bag-count" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">مجموعة لمسة ميرال</div>
+      <h1>تفاصيل تُخاط على ذوقك.</h1>
+      <p>اختاري القطعة والقماش واللون، ونحن نتكفّل بالباقي.</p>
+    </section>
+
+    <div class="shop">
+      <section class="builder" aria-label="تخصيص الطلب">
+        <div class="step">
+          <div class="step-heading"><span class="step-num">1</span><h2>ماذا ترغبين في شراء؟</h2><span class="step-hint">اختاري قطعة</span></div>
+          <div class="products" id="products" role="group" aria-label="المنتج"></div>
+        </div>
+        <div class="step">
+          <div class="step-heading"><span class="step-num">2</span><h2>اختاري المقاس</h2></div>
+          <div class="sizes" id="sizes" role="radiogroup" aria-label="مقاس السرير">
+            <label class="size-option">
+              <input type="radio" name="size" value="single" checked>
+              <span class="size-label">سرير لشخص واحد<span class="size-detail">مقاس فردي</span></span>
+            </label>
+            <label class="size-option">
+              <input type="radio" name="size" value="double">
+              <span class="size-label">سرير لشخصين<span class="size-detail">مقاس مزدوج</span></span>
+            </label>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-heading"><span class="step-num">3</span><h2>اختاري القماش</h2><span class="step-hint">يختلف السعر حسب نوع القماش</span></div>
+          <div class="fabrics" id="fabrics" role="group" aria-label="القماش"></div>
+        </div>
+        <div class="step">
+          <div class="step-heading"><span class="step-num">4</span><h2>اختاري اللون</h2><span class="step-hint selected-color" id="selected-color"></span></div>
+          <div class="colors" id="colors" role="group" aria-label="اللون"></div>
+        </div>
+        <div class="step">
+          <div class="step-heading"><span class="step-num">5</span><h2>أرفقي صورة تصميمكِ (اختياري)</h2></div>
+          <div class="design-upload">
+            <p class="design-title">هل لديكِ صورة أو فكرة للتصميم؟</p>
+            <p id="design-help">اختاري صورة من جهازكِ لمعاينتها هنا. لا تُرسل الصورة تلقائيًا، أرسليها لنا في إنستغرام بعد تأكيد الطلب.</p>
+            <input id="design-upload" class="design-upload-input" type="file" accept="image/*" aria-describedby="design-help design-error">
+            <label class="design-file-button" for="design-upload">اختاري صورة من جهازكِ</label>
+            <div class="design-preview" id="design-preview" hidden>
+              <img id="design-image" alt="معاينة صورة التصميم">
+              <p id="design-filename"></p>
+              <button id="remove-design" type="button">إزالة الصورة</button>
+            </div>
+            <p class="design-error" id="design-error" role="alert"></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="summary" aria-label="ملخص الطلب">
+        <h2>طلبكِ</h2>
+        <p class="summary-sub">يُخاط بعناية خصيصًا لكِ</p>
+        <div class="summary-line"><span id="summary-product"></span><span id="summary-base"></span></div>
+        <div class="summary-line"><span id="summary-size"></span><span id="summary-size-price"></span></div>
+        <div class="summary-line"><span id="summary-fabric"></span><span id="summary-fabric-price"></span></div>
+        <div class="summary-line"><span id="summary-color"></span><span id="summary-color-price"></span></div>
+        <div class="summary-line"><span>التوصيل إلى جميع الولايات</span><span id="delivery-price"></span></div>
+        <div class="total"><span>الإجمالي مع التوصيل</span><strong id="total-price" aria-live="polite"></strong></div>
+        <button class="add-button" id="add-button" type="button">أضيفي إلى السلة</button>
+        <p class="delivery"><span aria-hidden="true">✦</span> توصيل إلى جميع الولايات الجزائرية · 500 دج</p>
+        <details class="price-guide">
+          <summary>كيف يُحسب السعر؟</summary>
+          <p>يتكوّن سعر القطعة من سعرها الأساسي، وإضافة المقاس ونوع القماش واللون إن وُجدت. يوضّح الجدول أدناه أسعار كل الأقمشة والألوان للقطعة والمقاس المحددين. أضيفي 500 دج للتوصيل إلى جميع الولايات.</p>
+        </details>
+      </aside>
+    </div>
+
+    <section class="cart" id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">سلتكِ</h2>
+      <div id="cart-items"></div>
+      <div class="total"><span>الإجمالي مع التوصيل</span><strong id="cart-total"></strong></div>
+      <form id="order-form">
+        <div class="customer">
+          <input name="name" required placeholder="الاسم واللقب" aria-label="الاسم واللقب" autocomplete="name">
+          <input name="phone" required type="tel" pattern="0[5-7][0-9]{8}" title="مثال: 0550123456" placeholder="رقم الهاتف" aria-label="رقم الهاتف" autocomplete="tel">
+          <input name="address" required placeholder="الولاية والبلدية" aria-label="الولاية والبلدية">
+        </div>
+        <button class="add-button" type="submit">تأكيد الطلب</button>
+      </form>
+      <p class="matrix-note">تُرسل معلوماتكِ إلينا بالبريد الإلكتروني عبر خدمة FormSubmit لمعالجة الطلب.</p>
+      <textarea class="order-text" id="order-text" aria-label="نص الطلب" readonly hidden></textarea>
+      <a class="add-button instagram-link" id="instagram-link" target="_blank" rel="noopener" hidden>افتحي إنستغرام والصقي الطلب</a>
+    </section>
+
+    <section class="matrix-wrap" aria-labelledby="matrix-title">
+      <div class="matrix-heading">
+        <h2 id="matrix-title">أسعار الأقمشة والألوان</h2>
+        <p id="matrix-context"></p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead id="matrix-head"></thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+      <p class="matrix-note">الأسعار بالدينار الجزائري (دج) ولا تشمل التوصيل. التوصيل إلى جميع الولايات بـ 500 دج.</p>
+    </section>
+  </main>
+  <footer>لمسة ميرال · خياطة محلية بعناية ومحبة.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: "fitted", name: "ملاءة سرير", icon: "⌂", base: 4000 },
+      { id: "duvet", name: "غطاء لحاف", icon: "▱", base: 5000 },
+      { id: "set", name: "طقم مفروشات", icon: "✧", base: 6000 }
+    ];
+    const sizes = [
+      { id: "single", label: "شخص واحد", extra: 0 },
+      { id: "double", label: "شخصان", extra: 500 }
+    ];
+    const fabrics = [
+      { id: "cotton", name: "قطن بوبلين", short: "قطن بوبلين", extra: 0, swatch: "fabric-cotton" },
+      { id: "linen", name: "مزيج الكتّان", short: "مزيج الكتّان", extra: 1000, swatch: "fabric-linen" },
+      { id: "organic", name: "قطن عضوي", short: "قطن عضوي", extra: 800, swatch: "fabric-organic" },
+      { id: "sateen", name: "ساتان ناعم", short: "ساتان ناعم", extra: 500, swatch: "fabric-sateen" }
+    ];
+    const colors = [
+      { id: "snow", name: "أبيض", extra: 0, swatch: "snow" },
+      { id: "oat", name: "بيج", extra: 0, swatch: "oat" },
+      { id: "sage", name: "أخضر هادئ", extra: 0, swatch: "sage" },
+      { id: "clay", name: "طوبي", extra: 0, swatch: "clay" },
+      { id: "midnight", name: "كحلي", extra: 500, swatch: "midnight" }
+    ];
+
+    // ضعي اسم حسابك في إنستغرام هنا بدون @ (مثال: lamsat.miral)
+    const INSTAGRAM_USERNAME = "mirals.touch";
+
+    // ضعي بريدك الإلكتروني هنا لاستقبال الطلبات
+    const ORDER_EMAIL = "abounwss@gmail.com";
+
+    let cart = [];
+    try { const saved = JSON.parse(localStorage.getItem("miral-cart")); if (Array.isArray(saved)) cart = saved; } catch (e) {}
+
+    const state = { product: "fitted", size: "single", fabric: "cotton", color: "snow", toastTimer: null };
+    let designPreviewUrl = null;
+    const dinar = amount => `${new Intl.NumberFormat("en-US").format(amount)} دج`;
+    const byId = (items, id) => items.find(item => item.id === id);
+    const itemTotal = (product, size, fabric, color) => product.base + size.extra + fabric.extra + color.extra;
+    const deliveryFee = 500;
+
+    function renderOptions() {
+      document.getElementById("products").innerHTML = products.map(item =>
+        `<button class="product-option" type="button" data-product="${item.id}" aria-pressed="${item.id === state.product}">
+          <span class="product-icon" aria-hidden="true">${item.icon}</span>
+          <span class="product-name">${item.name}</span>
+          <span class="product-price">ابتداءً من ${dinar(item.base)}</span>
+        </button>`
+      ).join("");
+      document.getElementById("fabrics").innerHTML = fabrics.map(item =>
+        `<button class="fabric-option" type="button" data-fabric="${item.id}" aria-pressed="${item.id === state.fabric}" aria-label="${item.name}، ${item.extra ? `زيادة ${dinar(item.extra)}` : "ضمن السعر"}">
+          <span class="fabric-swatch ${item.swatch}" aria-hidden="true"></span>
+          <span class="fabric-content"><span class="fabric-name">${item.name}</span><span class="fabric-price">${item.extra ? `\u200E+${dinar(item.extra)}` : "ضمن السعر"}</span></span>
+        </button>`
+      ).join("");
+      document.getElementById("colors").innerHTML = colors.map(item =>
+        `<button class="color-option" type="button" data-color="${item.id}" aria-pressed="${item.id === state.color}" aria-label="${item.name}${item.extra ? `، زيادة ${dinar(item.extra)}` : ""}">
+          <span class="color-dot ${item.swatch}" aria-hidden="true"></span>
+          <span class="color-name">${item.name}</span>
+          <span class="color-price">${item.extra ? `\u200E+${dinar(item.extra)}` : "ضمن السعر"}</span>
+        </button>`
+      ).join("");
+    }
+
+    function renderMatrix(product, size) {
+      document.getElementById("matrix-context").textContent = `${product.name} · ${size.label}`;
+      document.getElementById("matrix-head").innerHTML =
+        `<tr><th scope="col">القماش</th>${colors.map(color => `<th scope="col">${color.name}${color.extra ? ` (\u200E+${dinar(color.extra)})` : ""}</th>`).join("")}</tr>`;
+      document.getElementById("matrix-body").innerHTML = fabrics.map(fabric =>
+        `<tr><td>${fabric.name}${fabric.extra ? ` (\u200E+${dinar(fabric.extra)})` : ""}</td>${colors.map(color =>
+          `<td>${dinar(itemTotal(product, size, fabric, color))}</td>`
+        ).join("")}</tr>`
+      ).join("");
+    }
+
+    function update() {
+      const product = byId(products, state.product);
+      const size = byId(sizes, state.size);
+      const fabric = byId(fabrics, state.fabric);
+      const color = byId(colors, state.color);
+      document.querySelectorAll("[data-product]").forEach(button => button.setAttribute("aria-pressed", button.dataset.product === state.product));
+      document.querySelectorAll("[data-fabric]").forEach(button => button.setAttribute("aria-pressed", button.dataset.fabric === state.fabric));
+      document.querySelectorAll("[data-color]").forEach(button => button.setAttribute("aria-pressed", button.dataset.color === state.color));
+      document.querySelector(`input[name="size"][value="${state.size}"]`).checked = true;
+      document.getElementById("selected-color").textContent = `اللون المختار: ${color.name}`;
+      document.getElementById("summary-product").textContent = product.name;
+      document.getElementById("summary-base").textContent = dinar(product.base);
+      document.getElementById("summary-size").textContent = `مقاس ${size.label}`;
+      document.getElementById("summary-size-price").textContent = size.extra ? `\u200E+${dinar(size.extra)}` : "ضمن السعر";
+      document.getElementById("summary-fabric").textContent = fabric.name;
+      document.getElementById("summary-fabric-price").textContent = fabric.extra ? `\u200E+${dinar(fabric.extra)}` : "ضمن السعر";
+      document.getElementById("summary-color").textContent = `اللون ${color.name}`;
+      document.getElementById("summary-color-price").textContent = color.extra ? `\u200E+${dinar(color.extra)}` : "ضمن السعر";
+      document.getElementById("delivery-price").textContent = dinar(deliveryFee);
+      document.getElementById("total-price").textContent = dinar(itemTotal(product, size, fabric, color) + deliveryFee);
+      renderMatrix(product, size);
+    }
+
+    document.addEventListener("click", event => {
+      const productButton = event.target.closest("[data-product]");
+      const fabricButton = event.target.closest("[data-fabric]");
+      const colorButton = event.target.closest("[data-color]");
+      if (productButton) state.product = productButton.dataset.product;
+      if (fabricButton) state.fabric = fabricButton.dataset.fabric;
+      if (colorButton) state.color = colorButton.dataset.color;
+      if (productButton || fabricButton || colorButton) update();
+    });
+    document.getElementById("sizes").addEventListener("change", event => {
+      if (event.target.name === "size") {
+        state.size = event.target.value;
+        update();
+      }
+    });
+    document.getElementById("design-upload").addEventListener("change", event => {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      const error = document.getElementById("design-error");
+      const preview = document.getElementById("design-preview");
+      error.textContent = "";
+      if (designPreviewUrl) URL.revokeObjectURL(designPreviewUrl);
+      designPreviewUrl = null;
+      if (!file) {
+        preview.hidden = true;
+        return;
+      }
+      if (!file.type.startsWith("image/")) {
+        input.value = "";
+        preview.hidden = true;
+        error.textContent = "الرجاء اختيار ملف صورة صالح.";
+        return;
+      }
+      designPreviewUrl = URL.createObjectURL(file);
+      document.getElementById("design-image").src = designPreviewUrl;
+      document.getElementById("design-filename").textContent = file.name;
+      preview.hidden = false;
+    });
+    document.getElementById("remove-design").addEventListener("click", () => {
+      if (designPreviewUrl) URL.revokeObjectURL(designPreviewUrl);
+      designPreviewUrl = null;
+      document.getElementById("design-upload").value = "";
+      document.getElementById("design-image").removeAttribute("src");
+      document.getElementById("design-filename").textContent = "";
+      document.getElementById("design-preview").hidden = true;
+      document.getElementById("design-error").textContent = "";
+    });
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.clearTimeout(state.toastTimer);
+      state.toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+    }
+
+    // السعر يُحسب دائمًا من القوائم أعلاه، والتوصيل مرة واحدة لكل طلب
+    function cartLines() {
+      return cart.map(item => {
+        const p = byId(products, item.product), s = byId(sizes, item.size);
+        const f = byId(fabrics, item.fabric), c = byId(colors, item.color);
+        if (!p || !s || !f || !c) return null;
+        return {
+          text: `${p.name} - ${s.label} - ${f.name} - ${c.name}${item.design ? " - مع صورة تصميم" : ""}`,
+          price: itemTotal(p, s, f, c)
+        };
+      }).filter(Boolean);
+    }
+    const cartSum = lines => lines.length ? lines.reduce((sum, line) => sum + line.price, deliveryFee) : 0;
+
+    function renderCart() {
+      const lines = cartLines();
+      const box = document.getElementById("cart-items");
+      box.innerHTML = lines.length ? lines.map((line, i) =>
+        `<div class="cart-item"><span>${line.text}</span><span>${dinar(line.price)} <button type="button" data-remove="${i}">حذف</button></span></div>`
+      ).join("") : "<p>السلة فارغة.</p>";
+      document.getElementById("bag-count").textContent = lines.length;
+      document.getElementById("cart-total").textContent = dinar(cartSum(lines));
+      document.getElementById("order-text").hidden = true;
+      document.getElementById("instagram-link").hidden = true;
+      try { localStorage.setItem("miral-cart", JSON.stringify(cart)); } catch (e) {}
+    }
+
+    document.getElementById("add-button").addEventListener("click", () => {
+      cart.push({ product: state.product, size: state.size, fabric: state.fabric, color: state.color, design: Boolean(designPreviewUrl) });
+      renderCart();
+      showToast("تمت الإضافة إلى السلة");
+    });
+    document.getElementById("bag").addEventListener("click", () => document.getElementById("cart").scrollIntoView({ behavior: "smooth" }));
+    document.getElementById("cart-items").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove]");
+      if (!button) return;
+      cart.splice(Number(button.dataset.remove), 1);
+      renderCart();
+    });
+    document.getElementById("order-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const lines = cartLines();
+      if (!lines.length) return showToast("أضيفي قطعة إلى السلة أولًا");
+      const data = new FormData(event.target);
+      const message = [
+        "طلب جديد - لمسة ميرال",
+        ...lines.map((line, i) => `${i + 1}. ${line.text}: ${dinar(line.price)}`),
+        `التوصيل: ${dinar(deliveryFee)}`,
+        `الإجمالي: ${dinar(cartSum(lines))}`,
+        `الاسم: ${data.get("name")}`,
+        `الهاتف: ${data.get("phone")}`,
+        `العنوان: ${data.get("address")}`
+      ].join("\n");
+      const form = event.target;
+      const box = document.getElementById("order-text");
+      const link = document.getElementById("instagram-link");
+      const button = form.querySelector('[type="submit"]');
+      box.hidden = true;
+      link.hidden = true;
+      button.disabled = true;
+      button.textContent = "جارٍ الإرسال...";
+      try {
+        if (!ORDER_EMAIL) throw new Error("missing email");
+        const response = await fetch(`https://formsubmit.co/ajax/${ORDER_EMAIL}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: "طلب جديد - لمسة ميرال", order: message })
+        });
+        const result = await response.json();
+        if (!response.ok || String(result.success) !== "true") throw new Error("not sent");
+        cart = [];
+        renderCart();
+        form.reset();
+        showToast("تم إرسال طلبكِ بنجاح. شكرًا لكِ!");
+      } catch (error) {
+        // إذا فشل الإرسال تبقى السلة، ويمكن إرسال الطلب يدويًا
+        box.value = message;
+        box.hidden = false;
+        if (INSTAGRAM_USERNAME) {
+          link.href = `https://ig.me/m/${INSTAGRAM_USERNAME}`;
+          link.hidden = false;
+        }
+        showToast("تعذّر الإرسال. انسخي نص الطلب وأرسليه إلينا.");
+      } finally {
+        button.disabled = false;
+        button.textContent = "تأكيد الطلب";
+      }
+    });
+
+    renderOptions();
+    update();
+    renderCart();
+  </script>
+</body>
+</html>
